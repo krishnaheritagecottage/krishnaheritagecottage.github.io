@@ -5,44 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Krishna Heritage Cottage 16 | Private 2BHK Hill Cottage in Bhimtal</title>
   <meta name="description" content="Private 2-bedroom, 2-floor heritage cottage near Mehra Gaon, Bhimtal for up to 4 adults. Mountain views, private BBQ terrace, kitchen, Wi-Fi, free parking & caretaker." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --primary: #142d22;
-      --primary-mid: #1f4534;
+      --primary: #122b20;
+      --primary-mid: #1d4332;
       --emerald: #196446;
       --emerald-hover: #134e36;
-      --gold: #b5853b;
-      --gold-bg: #fcf8f0;
-      --bg: #fafaf8;
+      --gold: #a9782e;
+      --gold-bg: #fbf5e8;
+      --bg-top: #e8eeea;
+      --bg-mid: #e1e8e3;
+      --bg-bot: #d8e1db;
       --card: #ffffff;
-      --subtle: #f4f4f1;
-      --text: #182026;
-      --muted: #5c6670;
-      --border: #e6e6e1;
-      --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.04);
-      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.045);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.07);
-      --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.10);
+      --subtle: #f5f7f5;
+      --text: #17211d;
+      --muted: #526059;
+      --border: #d5dfd9;
+      --shadow-xs: 0 2px 6px rgba(18, 43, 32, 0.05);
+      --shadow-sm: 0 6px 18px rgba(18, 43, 32, 0.07);
+      --shadow-md: 0 12px 30px rgba(18, 43, 32, 0.10);
+      --shadow-lg: 0 18px 42px rgba(18, 43, 32, 0.13);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       margin: 0;
       color: var(--text);
-      line-height: 1.58;
+      line-height: 1.6;
       padding-bottom: 76px;
-      background-color: var(--bg);
+      background-color: var(--bg-mid);
       overflow-x: hidden;
+    }
+
+    /* Layered Kumaon Valley Mist & Mountain Silhouette Backdrop */
+    .valley-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(255, 250, 238, 0.85) 0%, transparent 46%),
+        radial-gradient(circle at 85% 18%, rgba(203, 222, 211, 0.85) 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+    }
+    .valley-backdrop svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 36vh;
+      min-height: 220px;
+      opacity: 0.42;
     }
 
     /* Clean Sticky Top Navigation */
     .topbar {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: var(--primary);
       padding: 11px 20px;
       display: flex;
@@ -56,10 +82,11 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
+      font-family: "Fraunces", Georgia, serif;
       font-weight: 700;
-      font-size: 0.96rem;
-      letter-spacing: -0.1px;
+      font-size: 1.04rem;
+      letter-spacing: -0.2px;
       color: var(--primary);
     }
     .brand span { color: var(--emerald); }
@@ -72,7 +99,7 @@
       color: var(--muted);
       text-decoration: none;
       font-size: 0.87rem;
-      font-weight: 500;
+      font-weight: 600;
       transition: color 0.2s;
     }
     .nav-links a.nav-item:hover { color: var(--primary); }
@@ -96,7 +123,7 @@
       padding: 9px 16px;
       border-radius: 10px;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(25, 100, 70, 0.2);
+      box-shadow: 0 3px 10px rgba(25, 100, 70, 0.24);
       transition: background 0.2s ease, transform 0.15s ease;
     }
     .btn-sleek:hover {
@@ -112,7 +139,7 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 16px 40px;
+      padding: 26px 16px 40px;
     }
 
     /* Title & Subtitle Header */
@@ -124,16 +151,16 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
     .pill-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border);
       color: var(--primary);
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.77rem;
       font-weight: 600;
@@ -141,15 +168,17 @@
     }
     .pill-badge.gold {
       background: var(--gold-bg);
-      border-color: rgba(181, 133, 59, 0.35);
-      color: #785319;
+      border-color: rgba(169, 120, 46, 0.35);
+      color: #744f17;
     }
     .listing-header h1 {
+      font-family: "Fraunces", Georgia, serif;
       margin: 0 0 6px;
-      font-size: 1.92rem;
+      font-size: 2.05rem;
+      font-weight: 700;
       color: var(--primary);
-      letter-spacing: -0.4px;
-      line-height: 1.2;
+      letter-spacing: -0.5px;
+      line-height: 1.18;
     }
     .listing-meta {
       display: flex;
@@ -158,6 +187,7 @@
       gap: 14px;
       color: var(--muted);
       font-size: 0.9rem;
+      font-weight: 500;
     }
     .meta-item {
       display: inline-flex;
@@ -168,15 +198,15 @@
     /* Airbnb-Style 5-Photo Bento Hero Grid */
     .bento-wrap {
       position: relative;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
       display: grid;
       grid-template-columns: 1.15fr 1fr;
       gap: 8px;
       height: 430px;
-      background: #eaeae5;
+      background: #cfd9d3;
       box-shadow: var(--shadow-md);
-      border: 1px solid var(--border);
+      border: 2px solid rgba(255, 255, 255, 0.85);
     }
     .bento-main {
       position: relative;
@@ -196,7 +226,7 @@
       height: 100%;
       cursor: pointer;
       overflow: hidden;
-      background: #e2e2dc;
+      background: #c7d2cc;
     }
     .bento-wrap img {
       width: 100%;
@@ -213,7 +243,7 @@
       position: absolute;
       bottom: 10px;
       left: 10px;
-      background: rgba(20, 45, 34, 0.78);
+      background: rgba(18, 43, 32, 0.80);
       color: #ffffff;
       font-size: 0.74rem;
       font-weight: 600;
@@ -239,7 +269,7 @@
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
       z-index: 5;
     }
 
@@ -252,7 +282,7 @@
       align-items: start;
     }
 
-    /* Clean Crisp Cards */
+    /* Crisp Floating White Cards over Misty Sage Canvas */
     .spec-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -261,16 +291,16 @@
     }
     .spec-item {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
       padding: 14px 12px;
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-sm);
     }
     .spec-icon {
       width: 32px;
       height: 32px;
       border-radius: 9px;
-      background: #f1f6f3;
+      background: #eaf3ee;
       color: var(--emerald);
       display: flex;
       align-items: center;
@@ -292,22 +322,25 @@
       border-radius: 18px;
       padding: 24px;
       margin-bottom: 18px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: var(--shadow-sm);
     }
     .section-eyebrow {
       text-transform: uppercase;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 1.1px;
       color: var(--gold);
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
     .section-card h2 {
-      margin: 0 0 5px;
-      font-size: 1.32rem;
+      font-family: "Fraunces", Georgia, serif;
+      margin: 0 0 6px;
+      font-size: 1.38rem;
+      font-weight: 700;
       color: var(--primary);
+      letter-spacing: -0.2px;
     }
     .section-desc {
       margin: 0 0 16px;
@@ -382,7 +415,7 @@
 
     /* Categorized Amenities Grid */
     .amenity-cat-title {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--primary);
       margin: 16px 0 9px;
@@ -402,7 +435,7 @@
       padding: 10px 12px;
       border-radius: 11px;
       background: var(--subtle);
-      border: 1px solid #ecece7;
+      border: 1px solid #e3eae6;
     }
     .amenity-item i {
       color: var(--emerald);
@@ -428,12 +461,12 @@
     }
     .review-card {
       background: var(--subtle);
-      border: 1px solid #ecece7;
+      border: 1px solid #e3eae6;
       border-radius: 14px;
       padding: 15px;
     }
     .review-stars {
-      color: #d99b26;
+      color: #d49422;
       font-size: 0.85rem;
       letter-spacing: 1px;
       margin-bottom: 6px;
@@ -442,7 +475,7 @@
       font-size: 0.87rem;
       color: var(--text);
       margin: 0 0 10px;
-      line-height: 1.5;
+      line-height: 1.52;
     }
     .review-author {
       font-size: 0.78rem;
@@ -458,14 +491,15 @@
     }
     .dist-card {
       background: var(--subtle);
-      border: 1px solid #ecece7;
+      border: 1px solid #e3eae6;
       border-radius: 13px;
       padding: 14px 10px;
       text-align: center;
     }
     .dist-card strong {
       display: block;
-      font-size: 1.2rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.24rem;
       color: var(--primary);
       margin-top: 3px;
     }
@@ -510,7 +544,7 @@
       position: sticky;
       top: 72px;
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: 18px;
       padding: 20px;
       box-shadow: var(--shadow-lg);
@@ -524,13 +558,14 @@
       margin-bottom: 14px;
     }
     .sidebar-top strong {
-      font-size: 1.12rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem;
       color: var(--primary);
     }
     .sidebar-top span {
       font-size: 0.76rem;
       font-weight: 700;
-      color: #785319;
+      color: #744f17;
       background: var(--gold-bg);
       padding: 3px 9px;
       border-radius: 999px;
@@ -542,7 +577,7 @@
       margin-bottom: 10px;
     }
     .field-box {
-      border: 1px solid #d8d8d2;
+      border: 1px solid #cbd6d0;
       border-radius: 10px;
       padding: 7px 9px;
       background: #ffffff;
@@ -581,7 +616,7 @@
       text-align: center;
       font-size: 0.8rem;
       color: var(--emerald);
-      background: #eef6f2;
+      background: #eaf3ee;
       padding: 6px 10px;
       border-radius: 9px;
       font-weight: 600;
@@ -715,17 +750,25 @@
     }
     @media (max-width: 680px) {
       .topbar { padding: 9px 14px; }
-      .brand { font-size: 0.9rem; }
+      .brand { font-size: 0.94rem; }
       .btn-sleek { font-size: 0.82rem; padding: 8px 13px; border-radius: 9px; }
       .bento-wrap { grid-template-columns: 1fr; height: auto; }
       .bento-main { height: 240px; }
       .bento-grid { height: 250px; }
       .spec-strip { grid-template-columns: repeat(2, 1fr); }
-      .listing-header h1 { font-size: 1.52rem; }
+      .listing-header h1 { font-size: 1.62rem; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Layered Kumaon Valley Mist & Mountain Silhouette Backdrop -->
+  <div class="valley-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="#c4d3cb" d="M0,192L120,170.7C240,149,480,107,720,117.3C960,128,1200,192,1320,224L1440,256L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
+      <path fill="#b5c7be" d="M0,240L160,213.3C320,187,640,133,960,144C1280,155,1360,213,1440,240L1440,320L0,320Z"></path>
+    </svg>
+  </div>
 
   <!-- Clean Top Navigation -->
   <header class="topbar">
