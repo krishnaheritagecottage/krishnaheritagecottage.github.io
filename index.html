@@ -5,19 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Krishna Heritage Cottage 16 | Private 2BHK Hill Cottage in Bhimtal</title>
   <meta name="description" content="Private 2-bedroom, 2-floor heritage cottage near Mehra Gaon, Bhimtal. Panoramic mountain views, covered terrace, caretaker support, and direct host booking." />
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
       --primary: #143023;
       --primary-mid: #1f4734;
       --gold: #c69749;
-      --gold-soft: #f5ebd6;
+      --gold-bg: #fbf6ec;
       --wa: #25D366;
       --wa-hover: #1ebe5d;
-      --bg: #f7f5f0;
+      --bg: #f8f7f3;
       --card: #ffffff;
       --text: #1c252c;
-      --muted: #55626d;
-      --border: #e8e4da;
+      --muted: #5a6672;
+      --border: #e6e2d8;
+      --shadow-sm: 0 2px 10px rgba(20, 48, 35, 0.05);
+      --shadow-md: 0 10px 28px rgba(20, 48, 35, 0.10);
+      --shadow-lg: 0 18px 40px rgba(20, 48, 35, 0.16);
     }
 
     * { box-sizing: border-box; }
@@ -28,157 +32,230 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 76px;
+      padding-bottom: 80px;
     }
 
-    /* Top Brand Bar */
+    /* Sticky Top Navigation */
     .topbar {
-      background: var(--primary);
+      background: rgba(20, 48, 35, 0.97);
+      backdrop-filter: blur(8px);
       color: #f8f5ee;
-      padding: 12px 20px;
+      padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.16);
     }
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.3px;
+      font-size: 1.02rem;
+      letter-spacing: 0.2px;
     }
-    .brand span {
-      color: var(--gold);
-      font-weight: 600;
+    .brand span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
     }
+    .nav-links a.nav-item {
+      color: #e4ebe7;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a.nav-item:hover { color: var(--gold); }
     .top-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--wa);
       color: #ffffff;
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
-    .top-cta:hover { background: var(--wa-hover); }
+    .top-cta:hover { background: var(--wa-hover); transform: translateY(-1px); }
 
     .container {
-      max-width: 960px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 16px 32px;
+      padding: 24px 18px 40px;
     }
 
-    /* Full-Bleed Scenic Hero */
-    .hero {
+    /* Title & Subtitle Header (Airbnb Style) */
+    .listing-header {
+      margin-bottom: 18px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-bg);
+      border: 1px solid rgba(198, 151, 73, 0.45);
+      color: #7d581b;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .listing-header h1 {
+      margin: 0 0 6px;
+      font-size: 2rem;
+      color: var(--primary);
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+    .listing-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Airbnb-Style 5-Photo Bento Hero Grid */
+    .bento-wrap {
       position: relative;
       border-radius: 20px;
       overflow: hidden;
-      min-height: 460px;
-      display: flex;
-      align-items: flex-end;
-      background: #143023;
-      box-shadow: 0 14px 34px rgba(20, 48, 35, 0.18);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 8px;
+      height: 440px;
+      background: #e9e6dd;
+      box-shadow: var(--shadow-md);
     }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
+    .bento-main {
+      position: relative;
+      height: 100%;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      height: 100%;
+    }
+    .bento-cell {
+      position: relative;
+      height: 100%;
+      cursor: pointer;
+      overflow: hidden;
+      background: #dedad0;
+    }
+    .bento-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      display: block;
+      transition: transform 0.35s ease, filter 0.25s ease;
     }
-    .hero-overlay {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 44px 28px 28px;
-      background: linear-gradient(
-        to top,
-        rgba(14, 34, 24, 0.94) 0%,
-        rgba(14, 34, 24, 0.72) 55%,
-        rgba(14, 34, 24, 0.12) 100%
-      );
+    .bento-main:hover img, .bento-cell:hover img {
+      transform: scale(1.03);
+      filter: brightness(0.94);
+    }
+    .bento-label {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(20, 48, 35, 0.82);
       color: #ffffff;
-    }
-    .pill-badge {
-      display: inline-block;
-      background: rgba(198, 151, 73, 0.22);
-      border: 1px solid rgba(198, 151, 73, 0.8);
-      color: #fcefd4;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      letter-spacing: 0.4px;
-      margin-bottom: 10px;
-    }
-    .hero h1 {
-      margin: 0 0 6px;
-      font-size: 2.15rem;
-      line-height: 1.2;
-      letter-spacing: -0.4px;
-    }
-    .hero-sub {
-      margin: 0 0 18px;
-      font-size: 1.05rem;
-      color: #e5ece8;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-    .btn-primary {
-      background: var(--wa);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.02rem;
-      padding: 14px 24px;
-      border-radius: 12px;
-      display: inline-block;
-      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
-      transition: background 0.2s ease;
-    }
-    .btn-primary:hover { background: var(--wa-hover); }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 13px 20px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 8px;
       backdrop-filter: blur(4px);
     }
+    .show-all-btn {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      transition: transform 0.15s ease, background 0.15s ease;
+      z-index: 5;
+    }
+    .show-all-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
 
-    /* Key Property Strip */
+    /* Two-Column Main Content + Sticky Sidebar */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 28px;
+      margin-top: 26px;
+      align-items: start;
+    }
+
+    /* Spec Strip */
     .spec-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin-top: 18px;
+      margin-bottom: 20px;
     }
     .spec-item {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px 12px;
-      text-align: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      box-shadow: var(--shadow-sm);
+    }
+    .spec-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #eef4f0;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
     }
     .spec-item strong {
       display: block;
       color: var(--primary);
-      font-size: 1.02rem;
+      font-size: 0.95rem;
     }
     .spec-item span {
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
@@ -186,161 +263,360 @@
     .section-card {
       background: var(--card);
       border-radius: 18px;
-      padding: 26px 24px;
-      margin-top: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
-    }
-    .section-header {
-      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
     }
     .section-eyebrow {
       text-transform: uppercase;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 1px;
       color: var(--gold);
       display: block;
       margin-bottom: 4px;
     }
-    .section-header h2 {
-      margin: 0;
-      font-size: 1.45rem;
+    .section-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.38rem;
       color: var(--primary);
     }
-    .section-header p {
-      margin: 4px 0 0;
+    .section-desc {
+      margin: 0 0 18px;
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
-    /* Feature Showcase (Terrace & Evening Views) */
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
+    /* Filterable Room & View Cards */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 16px;
     }
-    .photo-card {
-      margin: 0;
+    .tab-btn {
+      background: #f3f1ea;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .room-card {
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: #fcfbf8;
-      cursor: zoom-in;
+      cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .photo-card:hover {
+    .room-card.hidden { display: none; }
+    .room-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(20, 48, 35, 0.1);
+      box-shadow: var(--shadow-md);
     }
-    .photo-card.featured img {
-      height: 260px;
-    }
-    .photo-card img {
+    .room-card img {
       width: 100%;
-      height: 220px;
+      height: 185px;
       object-fit: cover;
       display: block;
     }
-    .photo-card figcaption {
+    .room-body {
       padding: 12px 14px;
     }
-    .photo-card figcaption strong {
+    .room-body strong {
       display: block;
       color: var(--primary);
-      font-size: 0.96rem;
-      margin-bottom: 2px;
+      font-size: 0.95rem;
+      margin-bottom: 3px;
     }
-    .photo-card figcaption span {
+    .room-body span {
       display: block;
       color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    /* Interior 3-Column Grid */
-    .interior-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
+      font-size: 0.83rem;
     }
 
     /* Distances Grid */
     .dist-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
     }
     .dist-card {
       background: #f8f7f2;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 14px;
+      padding: 16px 12px;
       text-align: center;
     }
     .dist-card strong {
       display: block;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       color: var(--primary);
+      margin-top: 4px;
     }
     .dist-card span {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
-    /* Two-Column Amenities */
+    /* Amenities Grid with Lucide Icons */
     .amenities-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
     }
-    .amenity-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    .amenity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #faf9f5;
+      border: 1px solid #efece3;
     }
-    .amenity-list li {
-      padding: 10px 0;
-      border-bottom: 1px solid #f0ede4;
-      font-size: 0.95rem;
+    .amenity-item i {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
     }
-    .amenity-list li:last-child { border-bottom: none; }
-    .amenity-list strong { color: var(--primary); }
-
-    /* Final Conversion Banner */
-    .cta-box {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 30px 24px;
-      margin-top: 22px;
-      text-align: center;
+    .amenity-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.92rem;
     }
-    .cta-box h2 {
-      margin: 0 0 8px;
-      font-size: 1.55rem;
-    }
-    .cta-box p {
-      margin: 0 auto 20px;
-      max-width: 560px;
-      color: #dce7e1;
-      font-size: 0.98rem;
-    }
-    .cta-subnote {
-      margin-top: 12px;
-      font-size: 0.84rem;
-      color: #cbe0d4;
-    }
-
-    .footer {
-      text-align: center;
+    .amenity-item span {
+      display: block;
       color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 24px;
+      font-size: 0.84rem;
     }
 
-    /* Sticky Bottom Mobile Bar */
-    .sticky-wa {
+    /* Interactive FAQ Accordion */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 14px 0;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Sticky Right-Side Airbnb Booking Inquiry Card */
+    .booking-sidebar {
+      position: sticky;
+      top: 78px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+    .sidebar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .sidebar-top strong {
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+    .sidebar-top span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #7d581b;
+      background: var(--gold-bg);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field-box {
+      border: 1px solid #d5d0c3;
+      border-radius: 12px;
+      padding: 8px 10px;
+      background: #fcfbf8;
+    }
+    .field-box.full { grid-column: span 2; }
+    .field-box label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .field-box input, .field-box select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+    }
+    .night-pill {
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--primary);
+      background: #eef4f0;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .wa-submit-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--wa);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .wa-submit-btn:hover { background: var(--wa-hover); transform: translateY(-1px); }
+    .sidebar-perks {
+      list-style: none;
+      padding: 14px 0 0;
+      margin: 14px 0 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .sidebar-perks li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sidebar-perks li:last-child { margin-bottom: 0; }
+
+    /* Fullscreen Interactive Slideshow Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 15, 0.95);
+      z-index: 120;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-top {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+      font-size: 0.92rem;
+    }
+    .lb-close {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lb-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 92vw;
+      max-height: 78vh;
+    }
+    .lb-stage img {
+      max-width: 88vw;
+      max-height: 76vh;
+      border-radius: 14px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+    }
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .lb-prev { left: 18px; }
+    .lb-next { right: 18px; }
+    .lb-caption {
+      color: #eef3f0;
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    /* Sticky Mobile Bottom Bar */
+    .sticky-mobile {
+      display: none;
       position: fixed;
       bottom: 0;
       left: 0;
@@ -348,220 +624,495 @@
       background: #ffffff;
       border-top: 1px solid var(--border);
       padding: 10px 16px;
-      display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       z-index: 60;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
     }
-    .sticky-info {
-      font-size: 0.86rem;
-      line-height: 1.3;
-    }
-    .sticky-info strong {
-      display: block;
-      color: var(--primary);
-    }
-    .sticky-info span { color: var(--muted); }
-    .sticky-btn {
-      background: var(--wa);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 11px 18px;
-      border-radius: 10px;
-      white-space: nowrap;
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
     }
 
-    /* Fullscreen Photo Lightbox */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 20, 15, 0.92);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      cursor: zoom-out;
+    @media (max-width: 900px) {
+      .layout-grid { grid-template-columns: 1fr; }
+      .booking-sidebar { position: static; }
+      .sticky-mobile { display: flex; }
+      .nav-links a.nav-item { display: none; }
     }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 95vw;
-      max-height: 86vh;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-
-    @media (max-width: 640px) {
-      .hero { min-height: 410px; }
-      .hero h1 { font-size: 1.65rem; }
-      .hero-overlay { padding: 36px 20px 22px; }
-      .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+    @media (max-width: 680px) {
+      .bento-wrap {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .bento-main { height: 250px; }
+      .bento-grid { height: 260px; }
+      .spec-strip { grid-template-columns: repeat(2, 1fr); }
+      .listing-header h1 { font-size: 1.6rem; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Top Navigation -->
   <header class="topbar">
-    <div class="brand">Krishna Heritage <span>Cottage 16</span></div>
-    <a class="top-cta" href="https://wa.me/917708754034?text=Hi%2C%20I%20would%20like%20to%20check%20availability%20and%20direct%20tariff%20for%20Krishna%20Heritage%20Cottage%2016%20in%20Bhimtal." target="_blank" rel="noopener">WhatsApp Host</a>
+    <div class="brand">
+      <i data-lucide="home" size="18"></i>
+      Krishna Heritage <span>Cottage 16</span>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-item" href="#spaces">Spaces &amp; Views</a>
+      <a class="nav-item" href="#location">Location</a>
+      <a class="nav-item" href="#amenities">Amenities</a>
+      <a class="nav-item" href="#faq">FAQs</a>
+      <a class="top-cta" href="https://wa.me/917708754034?text=Hi%2C%20I%20would%20like%20to%20check%20availability%20and%20direct%20tariff%20for%20Krishna%20Heritage%20Cottage%2016%20in%20Bhimtal." target="_blank" rel="noopener">
+        <i data-lucide="message-circle" size="16"></i> WhatsApp Host
+      </a>
+    </nav>
   </header>
 
   <main class="container">
 
-    <!-- Hero Section -->
-    <section class="hero">
-      <img class="hero-bg" src="hero.jpg" alt="Krishna Heritage Cottage 16 Exterior and Mountain Backdrop in Bhimtal" />
-      <div class="hero-overlay">
-        <span class="pill-badge">Entire Private 2-Floor Cottage • Direct Owner Tariff</span>
-        <h1>Krishna Heritage Cottage 16</h1>
-        <p class="hero-sub">Private 2-Bedroom Mountain Retreat • Near Mehra Gaon, Bhimtal, Uttarakhand</p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="https://wa.me/917708754034?text=Hi%2C%20I%20would%20like%20to%20check%20availability%20and%20direct%20tariff%20for%20Krishna%20Heritage%20Cottage%2016%20in%20Bhimtal." target="_blank" rel="noopener">
-            Check Availability &amp; Direct Tariff on WhatsApp
-          </a>
-          <a class="btn-secondary" href="#gallery">Explore Cottage &amp; Views</a>
+    <!-- Listing Title Header -->
+    <div class="listing-header">
+      <div class="badge-row">
+        <span class="pill-badge"><i data-lucide="shield-check" size="14"></i> Direct Owner Booking • Zero Commission</span>
+        <span class="pill-badge"><i data-lucide="sparkles" size="14"></i> Entire 2-Floor Private Cottage</span>
+      </div>
+      <h1>Krishna Heritage Cottage 16</h1>
+      <div class="listing-meta">
+        <span class="meta-item"><i data-lucide="map-pin" size="15"></i> Near Mehra Gaon, Bhimtal, Uttarakhand</span>
+        <span class="meta-item"><i data-lucide="bed-double" size="15"></i> 2 Private Bedrooms</span>
+        <span class="meta-item"><i data-lucide="mountain" size="15"></i> Panoramic Kumaon Valley &amp; Terrace Views</span>
+      </div>
+    </div>
+
+    <!-- Airbnb-Style 5-Photo Bento Grid -->
+    <section class="bento-wrap" aria-label="Property Photo Showcase">
+      <div class="bento-main" onclick="openSlide(0)">
+        <img src="hero.jpg" onerror="tryJpeg(this)" alt="Krishna Heritage Cottage 16 Exterior View in Bhimtal" />
+        <span class="bento-label">Cottage Exterior &amp; Mountain Backdrop</span>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-cell" onclick="openSlide(1)">
+          <img src="terrace.jpg" onerror="tryJpeg(this)" alt="Covered Terrace Sit-Out" />
+          <span class="bento-label">Covered Terrace</span>
+        </div>
+        <div class="bento-cell" onclick="openSlide(2)">
+          <img src="evening.jpg" onerror="tryJpeg(this)" alt="Evening Valley Lights View" />
+          <span class="bento-label">Evening Valley Lights</span>
+        </div>
+        <div class="bento-cell" onclick="openSlide(3)">
+          <img src="living.jpg" onerror="tryJpeg(this)" alt="Spacious Drawing Room" />
+          <span class="bento-label">Drawing Room</span>
+        </div>
+        <div class="bento-cell" onclick="openSlide(4)">
+          <img src="bedroom1.jpg" onerror="tryJpeg(this)" alt="Bedroom 1 with Hill View" />
+          <span class="bento-label">Hill-View Bedroom</span>
         </div>
       </div>
+      <button class="show-all-btn" type="button" onclick="openSlide(0)">
+        <i data-lucide="grid" size="16"></i> Show all 6 photos
+      </button>
     </section>
 
-    <!-- At-a-Glance Highlights -->
-    <section class="spec-strip" aria-label="Property Summary">
-      <div class="spec-item"><strong>100% Private Stay</strong><span>Entire 2-Floor Cottage</span></div>
-      <div class="spec-item"><strong>2 Bedrooms</strong><span>Scenic Hill &amp; Terrace Access</span></div>
-      <div class="spec-item"><strong>Covered Terrace</strong><span>Outdoor Dining &amp; Valley Views</span></div>
-      <div class="spec-item"><strong>On-Site Caretaker</strong><span>Seamless Check-In &amp; Support</span></div>
-    </section>
+    <!-- Main Two-Column Body + Sticky Booking Sidebar -->
+    <div class="layout-grid">
+      <div>
 
-    <!-- Visual Tour: Scenic Views & Interiors -->
-    <section id="gallery" class="section-card">
-      <div class="section-header">
-        <span class="section-eyebrow">Visual Tour • Tap Any Photo to Enlarge</span>
-        <h2>Mountain Views, Private Terrace &amp; Living Spaces</h2>
-        <p>Designed for families, couples, and Kainchi Dham pilgrims seeking privacy and scenic calm.</p>
+        <!-- Key Highlights Strip -->
+        <section class="spec-strip">
+          <div class="spec-item">
+            <div class="spec-icon"><i data-lucide="key-round" size="18"></i></div>
+            <strong>100% Private</strong>
+            <span>Entire 2-floor cottage</span>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon"><i data-lucide="bed" size="18"></i></div>
+            <strong>2 Bedrooms</strong>
+            <span>Hill &amp; terrace access</span>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon"><i data-lucide="sun" size="18"></i></div>
+            <strong>Private Terrace</strong>
+            <span>Covered outdoor dining</span>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon"><i data-lucide="user-check" size="18"></i></div>
+            <strong>On-Site Caretaker</strong>
+            <span>Check-in &amp; local help</span>
+          </div>
+        </section>
+
+        <!-- Interactive Spaces & Views Tour -->
+        <section id="spaces" class="section-card">
+          <span class="section-eyebrow">Interactive Property Tour</span>
+          <h2>Explore Spaces, Terraces &amp; Hill Views</h2>
+          <p class="section-desc">Filter by outdoor views or indoor rooms, and tap any photo to launch full-screen view.</p>
+
+          <div class="filter-tabs" role="tablist">
+            <button class="tab-btn active" type="button" onclick="filterRooms('all', this)">All Spaces (6)</button>
+            <button class="tab-btn" type="button" onclick="filterRooms('views', this)">Terrace &amp; Hill Views (3)</button>
+            <button class="tab-btn" type="button" onclick="filterRooms('interiors', this)">Bedrooms &amp; Living (3)</button>
+          </div>
+
+          <div class="rooms-grid">
+            <article class="room-card" data-cat="views" onclick="openSlide(0)">
+              <img src="hero.jpg" onerror="tryJpeg(this)" alt="Two-Floor Cottage Elevation" />
+              <div class="room-body">
+                <strong>Two-Floor Heritage Elevation</strong>
+                <span>Exclusive stone-and-timber cottage surrounded by pine &amp; greenery</span>
+              </div>
+            </article>
+            <article class="room-card" data-cat="views" onclick="openSlide(1)">
+              <img src="terrace.jpg" onerror="tryJpeg(this)" alt="Covered Terrace Sit-Out" />
+              <div class="room-body">
+                <strong>Covered Terrace &amp; Sit-Out</strong>
+                <span>Morning tea and outdoor seating overlooking the Kumaon hills</span>
+              </div>
+            </article>
+            <article class="room-card" data-cat="views" onclick="openSlide(2)">
+              <img src="evening.jpg" onerror="tryJpeg(this)" alt="Evening Valley Lights" />
+              <div class="room-body">
+                <strong>Twilight Valley Lights</strong>
+                <span>Crisp mountain evenings with illuminated valley views</span>
+              </div>
+            </article>
+            <article class="room-card" data-cat="interiors" onclick="openSlide(3)">
+              <img src="living.jpg" onerror="tryJpeg(this)" alt="Spacious Drawing Room" />
+              <div class="room-body">
+                <strong>Spacious Drawing Room</strong>
+                <span>Bright family lounge with comfortable seating &amp; heritage decor</span>
+              </div>
+            </article>
+            <article class="room-card" data-cat="interiors" onclick="openSlide(4)">
+              <img src="bedroom1.jpg" onerror="tryJpeg(this)" alt="Bedroom 1 Hill-View Suite" />
+              <div class="room-body">
+                <strong>Bedroom 1 • Hill-View Suite</strong>
+                <span>Warm wooden ceiling beams &amp; panoramic glass doors</span>
+              </div>
+            </article>
+            <article class="room-card" data-cat="interiors" onclick="openSlide(5)">
+              <img src="bedroom2.jpg" onerror="tryJpeg(this)" alt="Bedroom 2 Family Suite" />
+              <div class="room-body">
+                <strong>Bedroom 2 • Family Suite</strong>
+                <span>Sunlit private bedroom with wardrobe &amp; terrace access</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Location & Sightseeing Distances -->
+        <section id="location" class="section-card">
+          <span class="section-eyebrow">Prime Kumaon Location</span>
+          <h2>Close to Lakes, Kainchi Dham &amp; Nainital</h2>
+          <p class="section-desc">Peacefully located near Mehra Gaon in Bhimtal—easy driving access without crowded town traffic.</p>
+          <div class="dist-grid">
+            <div class="dist-card">
+              <i data-lucide="waves" size="20"></i>
+              <strong>7.6 km</strong>
+              <span>Sattal Lakes</span>
+            </div>
+            <div class="dist-card">
+              <i data-lucide="compass" size="20"></i>
+              <strong>8.0 km</strong>
+              <span>Bhimtal Lake</span>
+            </div>
+            <div class="dist-card">
+              <i data-lucide="landmark" size="20"></i>
+              <strong>11 km</strong>
+              <span>Kainchi Dham Ashram</span>
+            </div>
+            <div class="dist-card">
+              <i data-lucide="map" size="20"></i>
+              <strong>14 km</strong>
+              <span>Nainital Mall Road</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Amenities & House Info -->
+        <section id="amenities" class="section-card">
+          <span class="section-eyebrow">Guest Comfort &amp; House Details</span>
+          <h2>What This Stay Offers</h2>
+          <div class="amenities-grid">
+            <div class="amenity-item">
+              <i data-lucide="home" size="20"></i>
+              <div>
+                <strong>Exclusive 2-Floor Cottage</strong>
+                <span>Reserved solely for your family or group—no shared rooms</span>
+              </div>
+            </div>
+            <div class="amenity-item">
+              <i data-lucide="wifi" size="20"></i>
+              <div>
+                <strong>High-Speed Wi-Fi</strong>
+                <span>Reliable connectivity for streaming or remote work</span>
+              </div>
+            </div>
+            <div class="amenity-item">
+              <i data-lucide="flame" size="20"></i>
+              <div>
+                <strong>Room Heater &amp; Hot Water</strong>
+                <span>Prepared for cool Bhimtal evenings and winter stays</span>
+              </div>
+            </div>
+            <div class="amenity-item">
+              <i data-lucide="car" size="20"></i>
+              <div>
+                <strong>Convenient Parking</strong>
+                <span>Parking access available right near the cottage</span>
+              </div>
+            </div>
+            <div class="amenity-item">
+              <i data-lucide="user-check" size="20"></i>
+              <div>
+                <strong>Dedicated Caretaker</strong>
+                <span>On-site support for smooth check-in and local assistance</span>
+              </div>
+            </div>
+            <div class="amenity-item">
+              <i data-lucide="clock" size="20"></i>
+              <div>
+                <strong>Standard Timings</strong>
+                <span>Check-in: 12:30 PM • Check-out: 11:00 AM</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Guest FAQs -->
+        <section id="faq" class="section-card">
+          <span class="section-eyebrow">Good to Know</span>
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-item open">
+            <button class="faq-q" type="button" onclick="toggleFaq(this)">
+              Do we get the entire cottage privately or are rooms shared?
+              <i data-lucide="chevron-down" size="18"></i>
+            </button>
+            <div class="faq-a">
+              You receive the entire 2-floor, 2-bedroom cottage exclusively for your booking—never shared with strangers.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" onclick="toggleFaq(this)">
+              Why book directly on WhatsApp instead of travel portals?
+              <i data-lucide="chevron-down" size="18"></i>
+            </button>
+            <div class="faq-a">
+              Booking directly with the host eliminates 15–20% OTA platform service fees and gives you direct confirmation and check-in coordination.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" onclick="toggleFaq(this)">
+              How far is Kainchi Dham Ashram from the cottage?
+              <i data-lucide="chevron-down" size="18"></i>
+            </button>
+            <div class="faq-a">
+              Kainchi Dham Ashram is approximately 11 km away via the Bhimtal–Bhowali route, making early morning darshan visits easy and convenient.
+            </div>
+          </div>
+        </section>
+
       </div>
 
-      <!-- Featured Outdoor & Evening Views -->
-      <div class="showcase-grid">
-        <figure class="photo-card featured" onclick="openLightbox('terrace.jpg')">
-          <img src="terrace.jpg" alt="Covered Terrace Sit-Out and Mountain View at Krishna Heritage Cottage 16" />
-          <figcaption>
-            <strong>Covered Terrace &amp; Mountain Sit-Out</strong>
-            <span>Morning tea &amp; outdoor seating overlooking the Kumaon hills</span>
-          </figcaption>
-        </figure>
-        <figure class="photo-card featured" onclick="openLightbox('evening.jpg')">
-          <img src="evening.jpg" alt="Evening Valley Lights View from Krishna Heritage Cottage 16" />
-          <figcaption>
-            <strong>Twilight Valley Lights</strong>
-            <span>Crisp mountain evenings with panoramic illuminated hill views</span>
-          </figcaption>
-        </figure>
-      </div>
+      <!-- Sticky Right-Hand Booking Inquiry Card -->
+      <aside class="booking-sidebar" aria-label="Direct WhatsApp Booking Card">
+        <div class="sidebar-top">
+          <strong>Direct Owner Tariff</strong>
+          <span>Zero Portal Fee</span>
+        </div>
 
-      <!-- Interior Rooms -->
-      <div class="interior-grid">
-        <figure class="photo-card" onclick="openLightbox('living.jpg')">
-          <img src="living.jpg" alt="Spacious Living and Drawing Area at Krishna Heritage Cottage 16" />
-          <figcaption>
-            <strong>Spacious Drawing Room</strong>
-            <span>Bright family lounge with comfortable seating &amp; heritage decor</span>
-          </figcaption>
-        </figure>
-        <figure class="photo-card" onclick="openLightbox('bedroom1.jpg')">
-          <img src="bedroom1.jpg" alt="Master Bedroom with Wooden Ceiling and Hill View" />
-          <figcaption>
-            <strong>Bedroom 1 • Hill-View Suite</strong>
-            <span>Warm wooden ceiling beams &amp; panoramic glass doors</span>
-          </figcaption>
-        </figure>
-        <figure class="photo-card" onclick="openLightbox('bedroom2.jpg')">
-          <img src="bedroom2.jpg" alt="Second Private Bedroom at Krishna Heritage Cottage 16" />
-          <figcaption>
-            <strong>Bedroom 2 • Family Suite</strong>
-            <span>Sunlit private bedroom with wardrobe &amp; terrace access</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
+        <div class="form-grid">
+          <div class="field-box">
+            <label for="checkin">Check-In</label>
+            <input type="date" id="checkin" onchange="updateBookingSummary()" />
+          </div>
+          <div class="field-box">
+            <label for="checkout">Check-Out</label>
+            <input type="date" id="checkout" onchange="updateBookingSummary()" />
+          </div>
+          <div class="field-box full">
+            <label for="guests">Guests</label>
+            <select id="guests" onchange="updateBookingSummary()">
+              <option value="2 Adults">2 Adults (Couple / Friends)</option>
+              <option value="3-4 Guests (Family)" selected>3–4 Guests (Family)</option>
+              <option value="5-6 Guests (Group)">5–6 Guests (Full Cottage Group)</option>
+            </select>
+          </div>
+        </div>
 
-    <!-- Location & Sightseeing -->
-    <section class="section-card">
-      <div class="section-header">
-        <span class="section-eyebrow">Prime Kumaon Location</span>
-        <h2>Easy Access to Lakes, Temples &amp; Nainital</h2>
-        <p>Peacefully tucked near Mehra Gaon in Bhimtal—close to major attractions yet away from traffic congestion.</p>
-      </div>
-      <div class="dist-grid">
-        <div class="dist-card"><strong>7.6 km</strong><span>Sattal Lakes</span></div>
-        <div class="dist-card"><strong>8.0 km</strong><span>Bhimtal Lake</span></div>
-        <div class="dist-card"><strong>11 km</strong><span>Kainchi Dham Ashram</span></div>
-        <div class="dist-card"><strong>14 km</strong><span>Nainital Mall Road</span></div>
-      </div>
-    </section>
+        <div id="nightSummary" class="night-pill">
+          Select dates for an instant direct tariff quote
+        </div>
 
-    <!-- Amenities & House Info -->
-    <section class="section-card">
-      <div class="section-header">
-        <span class="section-eyebrow">Guest Comfort &amp; House Details</span>
-        <h2>Everything Prepared for a Relaxed Hill Stay</h2>
-      </div>
-      <div class="amenities-grid">
-        <ul class="amenity-list">
-          <li><strong>Exclusive Privacy:</strong> Entire 2-floor cottage reserved solely for your booking</li>
-          <li><strong>All-Season Comfort:</strong> Room heater available, hot water, and high-speed Wi-Fi</li>
-          <li><strong>Dedicated Caretaker:</strong> On-site assistance for check-in, luggage, and local guidance</li>
+        <button class="wa-submit-btn" type="button" onclick="sendWhatsAppInquiry()">
+          <i data-lucide="message-circle" size="19"></i>
+          Check Availability on WhatsApp
+        </button>
+
+        <ul class="sidebar-perks">
+          <li><i data-lucide="check-circle-2" size="16" color="#1f4734"></i> Instant chat directly with the owner</li>
+          <li><i data-lucide="check-circle-2" size="16" color="#1f4734"></i> No middleman commission or hidden taxes</li>
+          <li><i data-lucide="check-circle-2" size="16" color="#1f4734"></i> On-site caretaker &amp; parking included</li>
         </ul>
-        <ul class="amenity-list">
-          <li><strong>Check-In &amp; Check-Out:</strong> Check-in 12:30 PM | Check-out 11:00 AM</li>
-          <li><strong>Parking Access:</strong> Convenient vehicle parking near the property</li>
-          <li><strong>Direct Host Advantage:</strong> Zero portal commission or hidden service fees</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Direct Booking Call-to-Action -->
-    <section class="cta-box">
-      <h2>Plan Your Bhimtal Getaway Directly With the Host</h2>
-      <p>Message us on WhatsApp with your check-in date, number of nights, and guest count for immediate availability and our best direct cottage tariff.</p>
-      <a class="btn-primary" href="https://wa.me/917708754034?text=Hi%2C%20I%20would%20like%20to%20check%20availability%20and%20direct%20tariff%20for%20Krishna%20Heritage%20Cottage%2016%20in%20Bhimtal." target="_blank" rel="noopener">
-        Chat on WhatsApp for Best Direct Rate
-      </a>
-      <div class="cta-subnote">Fast response directly from the property owner • No middlemen</div>
-    </section>
+      </aside>
+    </div>
 
     <footer class="footer">
       Krishna Heritage Cottage 16 • Near Mehra Gaon, Bhimtal, District Nainital, Uttarakhand
     </footer>
   </main>
 
-  <!-- Sticky Bottom Conversion Bar -->
-  <div class="sticky-wa">
-    <div class="sticky-info">
-      <strong>Krishna Heritage Cottage 16</strong>
-      <span>Direct Owner Booking • Bhimtal</span>
+  <!-- Sticky Mobile Bottom Bar -->
+  <div class="sticky-mobile">
+    <div>
+      <strong style="display:block; color:var(--primary); font-size:0.9rem;">Krishna Heritage Cottage 16</strong>
+      <span style="font-size:0.78rem; color:var(--muted);">Direct Owner Booking • Bhimtal</span>
     </div>
-    <a class="sticky-btn" href="https://wa.me/917708754034?text=Hi%2C%20I%20would%20like%20to%20check%20availability%20and%20direct%20tariff%20for%20Krishna%20Heritage%20Cottage%2016%20in%20Bhimtal." target="_blank" rel="noopener">
-      Check Tariff
-    </a>
+    <button class="top-cta" type="button" style="border:none; cursor:pointer; padding:11px 18px;" onclick="sendWhatsAppInquiry()">
+      <i data-lucide="message-circle" size="16"></i> Check Tariff
+    </button>
   </div>
 
-  <!-- Fullscreen Photo Lightbox -->
-  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="Enlarged Cottage Photo" />
+  <!-- Fullscreen Slideshow Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-top">
+      <span id="lbCounter">1 / 6</span>
+      <button class="lb-close" type="button" onclick="closeLightbox()">
+        <i data-lucide="x" size="16"></i> Close
+      </button>
+    </div>
+    <button class="lb-nav lb-prev" type="button" onclick="changeSlide(-1)" aria-label="Previous photo">
+      <i data-lucide="chevron-left" size="24"></i>
+    </button>
+    <div class="lb-stage">
+      <img id="lbImg" src="" onerror="tryJpeg(this)" alt="Cottage Photo Preview" />
+    </div>
+    <button class="lb-nav lb-next" type="button" onclick="changeSlide(1)" aria-label="Next photo">
+      <i data-lucide="chevron-right" size="24"></i>
+    </button>
+    <div id="lbCaption" class="lb-caption"></div>
   </div>
 
   <script>
-    function openLightbox(src) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox').classList.add('open');
+    const PHONE = "917708754034";
+
+    const slides = [
+      { src: "hero.jpg", caption: "Two-Floor Heritage Cottage Exterior & Mountain Backdrop — Near Mehra Gaon, Bhimtal" },
+      { src: "terrace.jpg", caption: "Covered Terrace & Mountain Sit-Out — Ideal for Morning Tea & Outdoor Dining" },
+      { src: "evening.jpg", caption: "Twilight Valley Lights — Panoramic Illuminated Kumaon Hills at Dusk" },
+      { src: "living.jpg", caption: "Spacious Drawing Room — Bright Family Lounge with Heritage Wall Decor" },
+      { src: "bedroom1.jpg", caption: "Bedroom 1 (Hill-View Suite) — Wooden Ceiling Beams & Panoramic Glass Doors" },
+      { src: "bedroom2.jpg", caption: "Bedroom 2 (Family Suite) — Sunlit Private Bedroom with Terrace Access" }
+    ];
+
+    let currentSlide = 0;
+
+    // Automatic .jpg -> .jpeg fallback if uploaded file uses .jpeg extension
+    function tryJpeg(img) {
+      if (!img.dataset.triedJpeg && img.src.endsWith(".jpg")) {
+        img.dataset.triedJpeg = "true";
+        img.src = img.src.replace(/\.jpg$/, ".jpeg");
+      }
     }
+
+    // Slideshow Lightbox
+    function openSlide(index) {
+      currentSlide = index;
+      renderSlide();
+      document.getElementById("lightbox").classList.add("open");
+    }
+
     function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById("lightbox").classList.remove("open");
     }
+
+    function changeSlide(step) {
+      currentSlide = (currentSlide + step + slides.length) % slides.length;
+      renderSlide();
+    }
+
+    function renderSlide() {
+      const img = document.getElementById("lbImg");
+      delete img.dataset.triedJpeg;
+      img.src = slides[currentSlide].src;
+      document.getElementById("lbCaption").textContent = slides[currentSlide].caption;
+      document.getElementById("lbCounter").textContent = (currentSlide + 1) + " / " + slides.length;
+    }
+
+    document.addEventListener("keydown", function (e) {
+      const lb = document.getElementById("lightbox");
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") changeSlide(1);
+      if (e.key === "ArrowLeft") changeSlide(-1);
+    });
+
+    // Category Tabs
+    function filterRooms(category, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".room-card").forEach(card => {
+        if (category === "all" || card.dataset.cat === category) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    }
+
+    // FAQ Accordion
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    // Interactive Booking Calculator + WhatsApp Message Builder
+    function updateBookingSummary() {
+      const ci = document.getElementById("checkin").value;
+      const co = document.getElementById("checkout").value;
+      const guests = document.getElementById("guests").value;
+      const pill = document.getElementById("nightSummary");
+
+      if (ci && co) {
+        const d1 = new Date(ci);
+        const d2 = new Date(co);
+        const nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+        if (nights > 0) {
+          pill.textContent = nights + (nights === 1 ? " Night" : " Nights") + " • " + guests + " • Direct Host Quote";
+          return;
+        }
+      }
+      pill.textContent = guests + " • Direct Owner Tariff Quote";
+    }
+
+    function sendWhatsAppInquiry() {
+      const ci = document.getElementById("checkin").value;
+      const co = document.getElementById("checkout").value;
+      const guests = document.getElementById("guests").value;
+
+      let msg = "Hi, I would like to check availability and direct tariff for Krishna Heritage Cottage 16 in Bhimtal.";
+      if (ci && co) {
+        msg += " Check-in: " + ci + ", Check-out: " + co + ", Guests: " + guests + ".";
+      } else if (ci) {
+        msg += " Preferred Check-in: " + ci + ", Guests: " + guests + ".";
+      } else {
+        msg += " Guests: " + guests + ".";
+      }
+
+      const url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank", "noopener");
+    }
+
+    // Set minimum date to today and initialize Lucide icons
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("checkin").min = today;
+    document.getElementById("checkout").min = today;
+    lucide.createIcons();
   </script>
 </body>
 </html>
